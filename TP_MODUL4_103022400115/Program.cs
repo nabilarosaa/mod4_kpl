@@ -54,11 +54,52 @@ namespace TP_MODUL4_103022400115
         }
     }
 
+    class DoorMachine
+    {
+        string state = "Terkunci";
+
+        public void BukaPintu()
+        {
+            if (state == "Terkunci")
+            {
+                state = "Terbuka";
+                Console.WriteLine("Pintu tidak terkunci");
+            }
+            else
+            {
+                Console.WriteLine("Pintu sudah terbuka");
+            }
+        }
+
+        public void KunciPintu()
+        {
+            if (state == "Terbuka")
+            {
+                state = "Terkunci";
+                Console.WriteLine("Pintu terkunci");
+            }
+            else
+            {
+                Console.WriteLine("Pintu sudah terkunci");
+            }
+        }
+    }
+
     class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello World!");
+            KodePos kp = new KodePos();
+            string kode = kp.getKodePos("Margasari");
+
+            Console.WriteLine(kode);
+
+            DoorMachine pintu = new DoorMachine();
+
+            pintu.BukaPintu();
+            pintu.KunciPintu();
+            pintu.KunciPintu();
+            pintu.BukaPintu();
         }
     }
 }
